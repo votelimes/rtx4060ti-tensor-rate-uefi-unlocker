@@ -8,6 +8,31 @@ Palit RTX 4060 Ti JetStream 16 GB and its captured ROM. Other boards, the 8 GB
 variant, different ROMs and different PCI resource layouts are deliberately rejected.
 It does not enable physically absent cores or increase VRAM.
 
+## Measured tensor throughput
+
+On the tested **Palit RTX 4060 Ti JetStream 16 GB**, instruction benchmarks reached
+approximately **2x throughput** on the FP16/FP32, BF16/FP32 and FP8 paths.
+No VBIOS flashing is involved. Unlocking is requested before Windows loads:
+press **U within five seconds**, or let Windows boot normally.
+
+| Instruction path | Before | After | Speedup |
+|---|---:|---:|---:|
+| FP16 / FP32 | 45.1 TFLOPS | 91.5 TFLOPS | 2.03x |
+| BF16 / FP32 | 45.7 TFLOPS | 91.2 TFLOPS | 2.00x |
+| FP8 E4M3 | 91.1 TFLOPS | 182.3 TFLOPS | 2.00x |
+| FP16 / FP16 (control) | 91.2 TFLOPS | 91.7 TFLOPS | 1.01x |
+
+User-reported best-of-ten results from `mma_bench 50000 10`, 2026-11-01.
+These are instruction throughput measurements, not a claim of 2x training speed.
+Power/clock telemetry and correctness results were not supplied with these runs.
+[All samples and limitations](docs/VALIDATION-2026-11-01.md).
+
+**Start here:** [Compatibility](#compatibility-gates) · [Build](#build) ·
+[USB boot instructions](#one-experimental-boot) · [Safety and recovery](docs/SAFETY.md) ·
+[Release v0.2.9](https://github.com/votelimes/rtx4060ti-tensor-rate-uefi-unlocker/releases/tag/v0.2.9)
+
+![Measured instruction throughput before and after unlock](docs/social-preview.png)
+
 ## Status
 
 - **0.2.9 (current source):** manual U within five seconds; timeout or Esc boots
